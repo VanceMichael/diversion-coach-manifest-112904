@@ -1,0 +1,222 @@
+{
+  "stations": [
+    {
+      "id": "F",
+      "distance": 0,
+      "relay": false
+    },
+    {
+      "id": "M",
+      "distance": 56,
+      "relay": true
+    },
+    {
+      "id": "A",
+      "distance": 104,
+      "relay": true
+    },
+    {
+      "id": "B",
+      "distance": 126,
+      "relay": false
+    }
+  ],
+  "airlines": [
+    {
+      "id": "H-A",
+      "carrier": "aero",
+      "route": [
+        [
+          "F",
+          "A"
+        ],
+        [
+          "A",
+          "F"
+        ]
+      ],
+      "windows": [
+        [
+          550,
+          650
+        ],
+        [
+          725,
+          820
+        ]
+      ],
+      "joint": true,
+      "minimum": 180,
+      "cancel_limit": 81000
+    },
+    {
+      "id": "H-B",
+      "carrier": "jet",
+      "route": [
+        [
+          "A",
+          "F"
+        ]
+      ],
+      "windows": [
+        [
+          730,
+          825
+        ]
+      ],
+      "joint": true,
+      "minimum": 100,
+      "cancel_limit": 42000
+    },
+    {
+      "id": "H-C",
+      "carrier": "river",
+      "route": [
+        [
+          "F",
+          "B"
+        ]
+      ],
+      "windows": [
+        [
+          600,
+          690
+        ]
+      ],
+      "joint": false,
+      "minimum": 130,
+      "cancel_limit": 70000
+    }
+  ],
+  "drivers": [
+    {
+      "id": "K1",
+      "fleet": "fleet-rose",
+      "licensed": [
+        "large"
+      ],
+      "available": [
+        470,
+        730
+      ],
+      "hubs": [
+        "F",
+        "M"
+      ]
+    },
+    {
+      "id": "K2",
+      "fleet": "fleet-pine",
+      "licensed": [
+        "large",
+        "small"
+      ],
+      "available": [
+        685,
+        930
+      ],
+      "hubs": [
+        "M",
+        "A"
+      ]
+    },
+    {
+      "id": "K3",
+      "fleet": "fleet-pine",
+      "licensed": [
+        "small"
+      ],
+      "available": [
+        520,
+        800
+      ],
+      "hubs": [
+        "F",
+        "B"
+      ]
+    }
+  ],
+  "buses": [
+    {
+      "id": "V1",
+      "fleet": "fleet-rose",
+      "type": "large",
+      "capacity": 48,
+      "depot": "F"
+    },
+    {
+      "id": "V2",
+      "fleet": "fleet-pine",
+      "type": "large",
+      "capacity": 45,
+      "depot": "A"
+    },
+    {
+      "id": "V3",
+      "fleet": "fleet-pine",
+      "type": "small",
+      "capacity": 23,
+      "depot": "F"
+    }
+  ],
+  "terms": [
+    {
+      "id": "CT1",
+      "rate": 380,
+      "minimum_capacity": 36,
+      "shared": true
+    },
+    {
+      "id": "CT2",
+      "rate": 430,
+      "minimum_capacity": 27,
+      "shared": false
+    }
+  ],
+  "logs": [
+    {
+      "id": "R1",
+      "vehicle": "V1",
+      "driver": "K1",
+      "waybill": "36",
+      "stage": "empty",
+      "actual": 531,
+      "arrived": 545,
+      "km": 33,
+      "consent_ref": "H-A"
+    },
+    {
+      "id": "R2",
+      "vehicle": "V1",
+      "driver": "K1",
+      "waybill": "36",
+      "stage": "relay",
+      "actual": 689,
+      "arrived": 700,
+      "km": 56,
+      "consent_ref": "H-A"
+    },
+    {
+      "id": "R3",
+      "vehicle": "V1",
+      "driver": "K2",
+      "waybill": "36",
+      "stage": "occupied",
+      "actual": 701,
+      "arrived": 749,
+      "km": 48,
+      "consent_ref": "H-B"
+    },
+    {
+      "id": "R4",
+      "vehicle": "V1",
+      "driver": "K1",
+      "waybill": "36",
+      "stage": "replace_empty",
+      "actual": 531,
+      "arrived": 796,
+      "km": 31,
+      "consent_ref": "H-A"
+    }
+  ]
+}
