@@ -2,11 +2,14 @@
   "name": "diversion-coach-manifest",
   "private": true,
   "version": "0.1.0",
+  "type": "module",
   "engines": {
     "node": "22.23.4"
   },
   "scripts": {
     "records": "node inspect.mjs",
-    "test": "node --test records.test.mjs"
+    "start": "node src/server.js",
+    "demo": "node demo/index.mjs",
+    "test": "node --test --test-reporter=spec records.test.mjs 'test/*.test.mjs'"
   }
 }
